@@ -6,6 +6,10 @@ All notable changes to GPUIdium are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-08
+
+Windows 11 runs from source (experimental), and every build shows its version in Settings.
+
 ### Added
 - Linux: `task install:linux` (per-user or `PREFIX`) and `task install:arch` (pacman package from git HEAD).
 - Windows 11 (experimental, WebView2): pages now show (GPUI's DirectComposition is turned off,
@@ -166,7 +170,8 @@ First usable release after the 0.0.1 pre-alpha, for Linux (X11 and XWayland). Wi
 - In Flatpak, export and import use fixed files inside the app's config folder (no file
   dialog yet).
 
-[Unreleased]: https://github.com/rpietzsch/gpuidium/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/rpietzsch/gpuidium/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/rpietzsch/gpuidium/releases/tag/v0.6.0
 [0.5.0]: https://github.com/rpietzsch/gpuidium/releases/tag/v0.5.0
 [0.4.2]: https://github.com/rpietzsch/gpuidium/releases/tag/v0.4.2
 [0.4.1]: https://github.com/rpietzsch/gpuidium/releases/tag/v0.4.1

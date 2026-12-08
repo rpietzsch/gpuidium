@@ -2,7 +2,7 @@
 
 A lightweight, keyboard-friendly [GPUI](https://gpui.rs) shell for web apps. Paste a URL, get a persistent sidebar entry with its own isolated browser profile. No recipe catalog, no telemetry, no account.
 
-**Status:** 0.5.0. Linux (X11/XWayland) is supported and packaged; macOS 14+ builds and runs from source (experimental; `task install:macos` builds an ad-hoc signed app, no download); Windows 11 builds and runs from source (experimental, WebView2; `task install:win`, no installer yet, see [`docs/verification-windows.md`](docs/verification-windows.md)). See [`tasks/spec.md`](tasks/spec.md) and [`tasks/backlog.md`](tasks/backlog.md).
+**Status:** 0.6.0. Linux (X11/XWayland) is supported and packaged; macOS 14+ builds and runs from source (experimental; `task install:macos` builds an ad-hoc signed app, no download); Windows 11 builds and runs from source (experimental, WebView2; `task install:win`, no installer yet, see [`docs/verification-windows.md`](docs/verification-windows.md)). See [`tasks/spec.md`](tasks/spec.md) and [`tasks/backlog.md`](tasks/backlog.md).
 
 ## Prerequisites
 
