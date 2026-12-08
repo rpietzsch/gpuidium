@@ -8,8 +8,8 @@
 | Component | Version | License |
 |---|---|---|
 | Rust toolchain | 1.99.1 (`rust-toolchain.toml`; `gpui-pre` needs `std::hint::cold_path`, absent in 1.93) | - |
-| `gpui-kit` | =0.9.0 (re-exports the **`gpui-pre` 0.3.11** GPUI fork, not Zed's `gpui` on crates.io) | Apache-2.0 |
-| `gpui-webview` | =0.9.0 | Apache-2.0 |
+| `gpui-kit` | =0.11.0 (re-exports the **`gpui-pre` 0.3.14** GPUI fork, not Zed's `gpui` on crates.io; was 0.9.0 / 0.3.11 until 2026-12-08) | Apache-2.0 |
+| `gpui-webview` | =0.11.0 (newest release still on `lb-wry` 0.53.3; 0.12+ moved to upstream `wry` 0.57) | Apache-2.0 |
 | `lb-wry` (fork of Wry) | =0.53.3 | Apache-2.0 / MIT |
 
 Clean debug build of the full graph on Linux: 4m27s cold. `Cargo.lock` is committed. The `gpui-fast` feature is **not** enabled (it is only needed for GPUI overlays above the WebView on macOS/Linux; see RND-002).

@@ -17,6 +17,11 @@ All notable changes to GPUIdium are documented here. The format follows
 - Windows: `task install:win` builds and installs per user to `%LOCALAPPDATA%\Programs\GPUIdium`
   with a Start menu shortcut and an uninstall entry in Settings > Apps.
 
+### Changed
+- Dependencies: `gpui-kit` and `gpui-webview` 0.9.0 -> 0.11.0 (`gpui-pre` 0.3.11 -> 0.3.14), all
+  other crates refreshed to their newest semver-compatible releases. `lb-wry` stays at 0.53.3
+  (vendored patches); 0.12+ needs those patches ported to upstream `wry` 0.57 first.
+
 ### Fixed
 - Windows: adding an app from the Open panel crashed GPUIdium. Creating the page no longer runs
   GPUIdium's own queued work in the middle of handling the key press (`lb-wry` patch 8).
