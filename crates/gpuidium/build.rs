@@ -1,12 +1,16 @@
-//! Windows (MSVC): embed the app icon as icon resource 1, which GPUI loads for the window
-//! and taskbar and Explorer shows for the .exe. The `.res` file is written directly from
-//! the PNG assets (PNG icon entries, Windows Vista+), so no resource compiler is needed.
+//! 1. Build stamp: `GPUIDIUM_BUILD` = `git describe --always --dirty --tags` of this
+//!    repository (shown in Manage > Settings). See `build_stamp`.
+//! 2. Windows (MSVC): embed the app icon as icon resource 1, which GPUI loads for the window
+//!    and taskbar and Explorer shows for the .exe. The `.res` file is written directly from
+//!    the PNG assets (PNG icon entries, Windows Vista+), so no resource compiler is needed.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
+use std::process::Command;
 
 const SIZES: [u32; 3] = [32, 64, 128];
 
 fn main() {
+    println!("cargo:rustc-env=GPUIDIUM_BUILD={}", build_stamp());
     for size in SIZES {
         println!("cargo:rerun-if-changed=assets/icon-{size}.png");
     }
@@ -23,6 +27,73 @@ fn main() {
     std::fs::write(&out, icon_res(&pngs)).expect("write icon.res");
     // Only the app binaries; the spike/test binaries keep the default icon either way.
     println!("cargo:rustc-link-arg-bins={}", out.display());
+}
+
+/// The build's version stamp, in this order:
+/// 1. `GPUIDIUM_BUILD_VERSION` if set (packagers building from an archive without `.git`);
+/// 2. `git describe --always --dirty --tags`, but only if the workspace root is itself the top
+///    of a git work tree (an unpacked source tarball inside some other repository, as in
+///    `makepkg`'s `src/`, must not pick up that repository's version);
+/// 3. `v<crate version>`, the tag name a release tarball was made from.
+///
+/// The script reruns when the checked-out commit or a ref/tag changes, and when sources or
+/// manifests change (so `-dirty` appears and disappears with code edits). Edits to files outside
+/// the watched paths (e.g. docs) do not restamp until the next rebuild for another reason.
+fn build_stamp() -> String {
+    println!("cargo:rerun-if-env-changed=GPUIDIUM_BUILD_VERSION");
+    if let Ok(v) = std::env::var("GPUIDIUM_BUILD_VERSION")
+        && !v.trim().is_empty()
+    {
+        return v.trim().to_string();
+    }
+    let manifest = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
+    let root = manifest.join("../..");
+    for watched in [
+        manifest.join("src"),
+        manifest.join("Cargo.toml"),
+        root.join("crates/gpuidium-core/src"),
+        root.join("crates/gpuidium-core/Cargo.toml"),
+        root.join("Cargo.toml"),
+        root.join("Cargo.lock"),
+    ] {
+        println!("cargo:rerun-if-changed={}", watched.display());
+    }
+    let fallback = format!("v{}", std::env::var("CARGO_PKG_VERSION").unwrap());
+    let git = |args: &[&str]| -> Option<String> {
+        let out = Command::new("git")
+            .args(args)
+            .current_dir(&root)
+            .output()
+            .ok()?;
+        let s = String::from_utf8(out.stdout).ok()?.trim().to_string();
+        (out.status.success() && !s.is_empty()).then_some(s)
+    };
+    let same_dir = |a: &Path, b: &Path| match (a.canonicalize(), b.canonicalize()) {
+        (Ok(a), Ok(b)) => a == b,
+        _ => false,
+    };
+    match git(&["rev-parse", "--show-toplevel"]) {
+        Some(top) if same_dir(Path::new(&top), &root) => {}
+        _ => return fallback,
+    }
+    // HEAD and the index live in the (worktree's) git dir; refs and tags in the common dir.
+    if let (Some(git_dir), Some(common)) = (
+        git(&["rev-parse", "--absolute-git-dir"]),
+        git(&["rev-parse", "--git-common-dir"]),
+    ) {
+        let common = root.join(common); // relative paths are relative to `root`
+        for watched in [
+            Path::new(&git_dir).join("HEAD"),
+            common.join("refs"),
+            common.join("packed-refs"),
+        ] {
+            // A missing path would make cargo rerun the script on every build.
+            if watched.exists() {
+                println!("cargo:rerun-if-changed={}", watched.display());
+            }
+        }
+    }
+    git(&["describe", "--always", "--dirty", "--tags"]).unwrap_or(fallback)
 }
 
 const RT_ICON: u16 = 3;

@@ -42,5 +42,8 @@ The window is an X11 window (embedding the web view needs it). Packages therefor
 2. Merge to `main`, tag `vX.Y.Z`, push the tag.
 3. `.github/workflows/release.yml` builds every package, writes `SHA256SUMS`, attaches build-provenance attestations (verify with `gh attestation verify <file> -R rpietzsch/gpuidium`) and creates the GitHub release with the changelog section as notes.
 
+### Build stamp
+The binary shows `git describe --always --dirty --tags` in Manage > Settings. Builds from a source archive without `.git` (Arch tag tarball, Flatpak if `.git` is not copied) show `v<version>` from `Cargo.toml`, which matches the tag. To set it explicitly, export `GPUIDIUM_BUILD_VERSION` before `cargo build`. Release CI checks out full history (`fetch-depth: 0`) so untagged builds get `vX.Y.Z-N-g<hash>` instead of a bare hash.
+
 ## Not done yet
 Flathub submission, aarch64 builds, an apt/rpm repository (OBS or COPR), file dialogs through the portal (Flatpak export/import use fixed files in the app's config folder).

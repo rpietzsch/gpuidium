@@ -54,6 +54,9 @@ macro_rules! mod_key {
     };
 }
 
+/// Build stamp (`git describe --always --dirty --tags`, see `build.rs`), shown in Manage > Settings.
+const BUILD: &str = env!("GPUIDIUM_BUILD");
+
 const MOD: &str = if cfg!(target_os = "macos") {
     "Cmd"
 } else {
@@ -1705,6 +1708,12 @@ impl Shell {
             .child(div().text_xl().mt_4().child("Settings"))
             .child(
                 div()
+                    .text_xs()
+                    .text_color(cx.theme().muted_foreground)
+                    .child(format!("GPUIdium {BUILD}")),
+            )
+            .child(
+                div()
                     .flex()
                     .items_center()
                     .gap_2()
@@ -1960,6 +1969,7 @@ fn main() {
             "Config was damaged and no backup was usable; the original was preserved".into()
         }
     };
+    log(&format!("GPUIdium {BUILD}"));
     log(&format!(
         "loaded {} apps from {}",
         loaded.config.apps.len(),

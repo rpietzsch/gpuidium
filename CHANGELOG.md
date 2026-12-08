@@ -16,6 +16,9 @@ All notable changes to GPUIdium are documented here. The format follows
   login tests pass (`task test:isolation`, `task test:oidc`). CI runs `task check` on Windows.
 - Windows: `task install:win` builds and installs per user to `%LOCALAPPDATA%\Programs\GPUIdium`
   with a Start menu shortcut and an uninstall entry in Settings > Apps.
+- Build stamp: every build carries `git describe --always --dirty --tags` (e.g.
+  `v0.5.0-2-g8f80412-dirty`), shown under Settings in Manage (Ctrl/Cmd+,) and logged at startup.
+  Packagers building without `.git` can set `GPUIDIUM_BUILD_VERSION`; otherwise `v<version>`.
 
 ### Changed
 - Dependencies: `gpui-kit` and `gpui-webview` 0.9.0 -> 0.11.0 (`gpui-pre` 0.3.11 -> 0.3.14), all
