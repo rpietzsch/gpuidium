@@ -6,6 +6,33 @@ All notable changes to GPUIdium are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-08
+
+Windows 11 runs from source (experimental), and every build shows its version in Settings.
+
+### Added
+- Linux: `task install:linux` (per-user or `PREFIX`) and `task install:arch` (pacman package from git HEAD).
+- Windows 11 (experimental, WebView2): pages now show (GPUI's DirectComposition is turned off,
+  it hid the page); app shortcuts work while a page has focus; camera, location and other
+  permissions are denied, notifications follow the per-app switch and appear as Windows toasts;
+  favicons, load-error state, mute switch, sidebar tooltips above the page, unread dot on the
+  taskbar button, app icon in the `.exe`, no console window. Profile isolation and the mock
+  login tests pass (`task test:isolation`, `task test:oidc`). CI runs `task check` on Windows.
+- Windows: `task install:win` builds and installs per user to `%LOCALAPPDATA%\Programs\GPUIdium`
+  with a Start menu shortcut and an uninstall entry in Settings > Apps.
+- Build stamp: every build carries `git describe --always --dirty --tags` (e.g.
+  `v0.5.0-2-g8f80412-dirty`), shown under Settings in Manage (Ctrl/Cmd+,) and logged at startup.
+  Packagers building without `.git` can set `GPUIDIUM_BUILD_VERSION`; otherwise `v<version>`.
+
+### Changed
+- Dependencies: `gpui-kit` and `gpui-webview` 0.9.0 -> 0.11.0 (`gpui-pre` 0.3.11 -> 0.3.14), all
+  other crates refreshed to their newest semver-compatible releases. `lb-wry` stays at 0.53.3
+  (vendored patches); 0.12+ needs those patches ported to upstream `wry` 0.57 first.
+
+### Fixed
+- Windows: adding an app from the Open panel crashed GPUIdium. Creating the page no longer runs
+  GPUIdium's own queued work in the middle of handling the key press (`lb-wry` patch 8).
+
 ## [0.5.0] - 2026-11-12
 
 One switch to mute all apps.
@@ -143,7 +170,8 @@ First usable release after the 0.0.1 pre-alpha, for Linux (X11 and XWayland). Wi
 - In Flatpak, export and import use fixed files inside the app's config folder (no file
   dialog yet).
 
-[Unreleased]: https://github.com/rpietzsch/gpuidium/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/rpietzsch/gpuidium/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/rpietzsch/gpuidium/releases/tag/v0.6.0
 [0.5.0]: https://github.com/rpietzsch/gpuidium/releases/tag/v0.5.0
 [0.4.2]: https://github.com/rpietzsch/gpuidium/releases/tag/v0.4.2
 [0.4.1]: https://github.com/rpietzsch/gpuidium/releases/tag/v0.4.1
